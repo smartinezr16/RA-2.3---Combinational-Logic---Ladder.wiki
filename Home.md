@@ -7,10 +7,15 @@ Este documento contiene la documentación técnica completa del proyecto de auto
 ## 1. Marco Teórico y Fundamentos
 
 ### 1.1 ¿Qué es una HMI (Human-Machine Interface)?
-Una **Interfaz Hombre-Máquina (HMI)** es un panel local o pantalla de supervisión que permite a los operadores interactuar visualmente con un sistema de control industrial (PLC). Permite visualizar en tiempo real variables del proceso (como niveles, presiones y temperaturas), recibir alarmas de falla y enviar comandos manuales a los actuadores.
+Una **Interfaz Hombre-Máquina (HMI)** es un sistema que permite a los operadores interactuar de manera sencilla, segura e intuitiva con los procesos industriales o máquinas. Su función principal consiste en traducir grandes volúmenes de datos técnicos complejos en representaciones visuales claras y gráficas, facilitando que el usuario comprenda el estado de la instalación de un solo vistazo. A través de esta pantalla, el operario puede supervisar variables en tiempo real, recibir alarmas y modificar parámetros básicos; cuando se ejecuta una orden desde la HMI, esta se comunica directamente con el PLC para que actúe sobre los equipos correspondientes [1]. Una HMI bien diseñada no solo agiliza las intervenciones y reduce el tiempo de formación, sino que minimiza el riesgo de errores humanos, convirtiéndose en una herramienta estratégica para una automatización industrial más eficiente y segura [1].
 
 ### 1.2 ¿Qué es OpenPLC y su rol en la Validación Hardware?
-**OpenPLC** es un entorno de automatización de código abierto basado en la norma IEC 61131-3. Permite cargar lógica programada en lenguaje Ladder (LD), Texto Estructurado (ST), entre otros, directamente en microcontroladores y placas embebidas como el **Arduino Uno**. Esto hace posible validar algoritmos industriales en hardware real a un costo mínimo antes de desplegarlo en un PLC de gama industrial.
+**OpenPLC** es un controlador lógico programable de código abierto que se basa en un software de fácil uso, creado en conformidad con el estándar IEC 61131-3, el cual define la arquitectura de software básica y los lenguajes de programación para PLC. El ecosistema de este proyecto consta fundamentalmente de dos partes:
+
+* **Editor de OpenPLC:** Es el software de escritorio que se ejecuta en la computadora y se utiliza para crear los programas de PLC, admitiendo los cinco lenguajes de programación definidos en el estándar (incluyendo *Ladder Logic* y *Structured Text*).
+* **Runtime de OpenPLC:** Es un software portátil diseñado específicamente para ejecutar los programas creados en el Editor. Su gran ventaja es la flexibilidad, ya que puede operar desde potentes servidores en la nube hasta los microcontroladores más pequeños, siendo plenamente compatible con la familia Arduino[2].
+
+El rol de OpenPLC en la validación de hardware es fundamental, ya que cierra la brecha entre la simulación y el entorno físico real. Al cargar el *Runtime* en un microcontrolador económico (como un Arduino Uno), permite validar la lógica de automatización con componentes de bajo costo antes de pasar a un equipo industrial. Gracias a su versatilidad y apertura, OpenPLC se utiliza principalmente en la automatización industrial y doméstica, el Internet de las Cosas (IoT) y la investigación de sistemas SCADA[2].
 
 ### 1.3 Control Combinacional
 El control combinacional establece que las salidas del sistema dependen **únicamente del estado presente de las entradas** en un instante dado, sin depender de eventos pasados ni requerir elementos de memoria (mantenimiento de estado o enclavamiento).
@@ -147,34 +152,8 @@ Se ejecutaron las 6 pruebas físicas en la protoboard cambiando manualmente las 
 | **5** | GND (0) | 5V (1) | GND (0) | **H5** | LED H5 Encendido (Pin 11) | Error: Sensor B2 activo sin B1 | **PASÓ** |
 | **6** | 5V (1) | GND (0) | 5V (1) | **H5** | LED H5 Encendido (Pin 11) | Error: Sensor B3 activo sin B2 | **PASÓ** |
 
-> 📷 **[PEGAR AQUÍ FOTO 1: MONTAJE FÍSICO Y PRUEBA 1 (TANQUE VACÍO - LED H4 ENCENDIDO)]**  
-> *(Foto clara mostrando la protoboard con los 3 cables en GND y solo el LED H4 encendido)*
+## 5. Referencias
 
-> 📷 **[PEGAR AQUÍ FOTO 2: MONTAJE FÍSICO Y PRUEBA 3 (NIVEL CORRECTO - LED H1 ENCENDIDO)]**  
-> *(Foto mostrando los cables B1 y B2 en 5V, B3 en GND y solo el LED H1 encendido)*
+[1] SICMA21. (2026). *HMI: qué es, cómo funciona y principales ventajas*. Recuperado de https://www.sicma21.com/que-es-un-hmi-y-como-funciona/
 
-> 📷 **[PEGAR AQUÍ FOTO 3: MONTAJE FÍSICO Y PRUEBA 5 (ESTADO DE ERROR - LED H5 ENCENDIDO)]**  
-> *(Foto mostrando la condición ilógica de sensores y el LED H5 de alarma activado)*
-
----
-
-## 5. Estructura para el Video Demostrativo (Tarea 4)
-
-El video de demostración se desarrolló de acuerdo al siguiente guión estructurado:
-
-1. **Introducción (0:00 - 1:00):** Presentación individual, explicación del objetivo del proyecto (monitoreo de nivel para tanque químico) y componentes utilizados (Arduino Uno, protoboard, 5 LEDs y 3 jumpers de simulación).
-2. **Explicación Lógica y CODESYS (1:00 - 3:30):** Explicación de la Tabla de Verdad, ecuaciones booleanas y demostración de la simulación HMI en CODESYS forzando variables.
-3. **Configuración en OpenPLC (3:30 - 5:30):** Muestra de la tabla de variables (`%IX`, `%QX`), mapa de pines (`Pin Mapping`) y el proceso de compilación y carga (*Upload*) hacia el Arduino Uno.
-4. **Demostración Práctica con Hardware Real (5:30 - 9:00):** Enfoque directo a la protoboard mientras se ejecutan los 6 casos de prueba alternando los cables entre 5V y GND, verificando el encendido correcto de los LEDs `H1` a `H5`.
-5. **Conclusiones y Cierre (9:00 - 10:00):** Resumen de hallazgos sobre entradas flotantes, direccionamiento físico e integración exitosa entre simulación y hardware real.
-
-* **Enlace al Video Demostrativo:** `[PEGAR AQUÍ EL ENLACE DE YOUTUBE / TEAMS DEL VIDEO]`
-
----
-
-## 6. Archivos Entregables del Proyecto
-
-Los archivos generados se encuentran comprimidos en la entrega `.zip` adjunta a la plataforma:
-* `Tanque_Quimico_CODESYS.project`: Proyecto completo de CODESYS v3.5 con diagrama Ladder e interfaz HMI.
-* `Tanque_OpenPLC.json` / `Baremetal.st`: Código fuente y configuración del proyecto en OpenPLC Editor.
-* `Wiki_Documentacion.md`: Código Markdown con el reporte técnico completo.
+[2] Solo Con Linux. (2024). *OpenPLC*. Recuperado de https://soloconlinux.org.es/openplc/
