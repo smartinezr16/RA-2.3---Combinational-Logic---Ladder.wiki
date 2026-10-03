@@ -174,7 +174,7 @@ Es importante declarar que la IA *no realizó el proyecto de manera autónoma ni
    * *Respuesta:* Traducir variables técnicas en representaciones visuales claras y en tiempo real, permitiendo al operador visualizar el estado del nivel (vacío, bajo, correcto, alto, falla) de forma intuitiva para prevenir errores humanos.
 
 ### Bloque 2: Lógica Ladder y CODESYS
-4. *¿Por qué la salida $H4$ (Tanque Vacío) requiere tres contactos normalmente cerrados en serie?*
+4. *¿Por qué la salida H4 (Tanque Vacío) requiere tres contactos normalmente cerrados en serie?*
    * *Respuesta:* Porque para indicar que el tanque está vacío, ninguno de los tres sensores debe estar activo ($\overline{B3} \cdot \overline{B2} \cdot \overline{B1}$). El circuito en serie asegura que solo se active $H4$ si los tres están desactivados.
 5. *¿Cómo funciona la rama en paralelo del Rung 5 (Salida $H5$) para la Alarma de Error?*
    * *Respuesta:* Evalúa inconsistencias físicas: la rama superior detecta si el sensor alto está activo sin el medio ($B3 \cdot \overline{B2}$), y la inferior detecta si el sensor medio está activo sin el de fondo ($B2 \cdot \overline{B1}$). Al estar en paralelo, cualquiera de las dos fallas activará $H5$.
