@@ -152,7 +152,58 @@ Se ejecutaron las 6 pruebas físicas en la protoboard cambiando manualmente las 
 | **5** | GND (0) | 5V (1) | GND (0) | **H5** | LED H5 Encendido (Pin 11) | Error: Sensor B2 activo sin B1 | **PASÓ** |
 | **6** | 5V (1) | GND (0) | 5V (1) | **H5** | LED H5 Encendido (Pin 11) | Error: Sensor B3 activo sin B2 | **PASÓ** |
 
-## 5. Referencias
+## 5. Declaracion y uso de Inteligencia Artificial
+
+En el desarrollo de este proyecto técnico y la documentación de esta Wiki, se utilizó la herramienta de Inteligencia Artificial *Gemini* de Google como un asistente de apoyo educativo y técnico. 
+
+Es importante declarar que la IA *no realizó el proyecto de manera autónoma ni resolvió los problemas críticos de implementación por sí sola*. Su uso se delimitó estrictamente a las siguientes tareas:
+* *Soporte conceptual y aclaración de dudas complejas:* Explicación de conceptos teóricos específicos (como el funcionamiento detallado de las HMIs y la arquitectura de OpenPLC).
+* *Verificación de sintaxis y referencias:* Estructuración del formato bibliográfico.
+* *Depuración técnica (Troubleshooting):* Consulta sobre mensajes de advertencia del entorno CODESYS y apoyo en el entendimiento del mapeo de memoria (%IX y %QX).
+
+---
+
+## Cuestionario de Evaluación y Defensa del Proyecto (FAQ)
+
+### Bloque 1: Teóricas y Fundamentos
+1. *¿Qué es un sistema de control combinacional y en qué se diferencia de un sistema secuencial?*
+   * *Respuesta:* El sistema combinacional depende *únicamente* del estado presente de sus entradas ($B1, B2, B3$) en ese instante, sin depender de eventos pasados ni requerir memoria. El sistema secuencial sí requiere memoria o registros de estado previo.
+2. *¿Por qué se eligió la norma IEC 61131-3 para la programación de este proyecto?*
+   * *Respuesta:* Porque es el estándar internacional que define los lenguajes de programación de PLC (como Ladder Diagram y Structured Text), garantizando la portabilidad del algoritmo entre entornos como CODESYS y OpenPLC.
+3. *¿Cuál es el rol principal de una HMI en un proceso de monitoreo de tanques industriales?*
+   * *Respuesta:* Traducir variables técnicas en representaciones visuales claras y en tiempo real, permitiendo al operador visualizar el estado del nivel (vacío, bajo, correcto, alto, falla) de forma intuitiva para prevenir errores humanos.
+
+### Bloque 2: Lógica Ladder y CODESYS
+4. *¿Por qué la salida $H4$ (Tanque Vacío) requiere tres contactos normalmente cerrados en serie?*
+   * *Respuesta:* Porque para indicar que el tanque está vacío, ninguno de los tres sensores debe estar activo ($\overline{B3} \cdot \overline{B2} \cdot \overline{B1}$). El circuito en serie asegura que solo se active $H4$ si los tres están desactivados.
+5. *¿Cómo funciona la rama en paralelo del Rung 5 (Salida $H5$) para la Alarma de Error?*
+   * *Respuesta:* Evalúa inconsistencias físicas: la rama superior detecta si el sensor alto está activo sin el medio ($B3 \cdot \overline{B2}$), y la inferior detecta si el sensor medio está activo sin el de fondo ($B2 \cdot \overline{B1}$). Al estar en paralelo, cualquiera de las dos fallas activará $H5$.
+6. *¿Qué diferencia existe entre probar la lógica en la simulación virtual de CODESYS y ejecutarla en un hardware real?*
+   * *Respuesta:* En simulación, las variables responden a estados lógicos ideales en memoria. En hardware real se deben considerar factores físicos como niveles de voltaje reales ($0\text{ V}$ y $5\text{ V}$), rebotes eléctricos y la asignación física de pines.
+7. *¿Cómo se vinculan las variables del programa PLC_PRG con los elementos visuales de la HMI en CODESYS?*
+   * *Respuesta:* Asignando directamente el nombre de la variable (B1, B2, B3, H1, etc.) en la propiedad Variable de los componentes de la biblioteca gráfica (switches e indicadores luminosos).
+
+### Bloque 3: OpenPLC y Mapeo de Hardware
+8. *¿Qué representan los prefijos %IX y %QX en el entorno OpenPLC?*
+   * *Respuesta:* %IX identifica las entradas digitales físicas (Input Digital), y %QX identifica las salidas digitales físicas (Output Digital).
+9. *¿Por qué fue crucial configurar el tipo de pin explícitamente como Digital Output en la pestaña Configuration de OpenPLC?*
+   * *Respuesta:* Para asegurar que el firmware de OpenPLC configure esos pines del Arduino Uno como salidas que entregan $5\text{ V}$ activos a la protoboard cuando la lógica asignada tome valor verdadero.
+10. *¿A qué pines del Arduino Uno se mapearon las entradas $B1, B2, B3$ y las salidas $H1-H5$?*
+    * *Respuesta:* Entradas en los pines digitales D2, D3 y D4. Salidas en los pines digitales D7, D8, D9, D10 y D11.
+
+### Bloque 4: Montaje Físico y Pruebas
+11. *¿Qué es una entrada flotante en microcontroladores y cómo se evitó en la protoboard?*
+    * *Respuesta:* Es un estado de incertidumbre donde un pin no está conectado ni a $5\text{ V}$ ni a $\text{GND}$, captando ruido ambiental. Se evitó conectando los cables jumpers de forma fija a la línea de $5\text{ V}$ o $\text{GND}$.
+12. *¿Por qué es indispensable colocar resistencias en serie con los LEDs en la protoboard?*
+    * *Respuesta:* Para limitar la corriente que circula desde el pin de salida del Arduino Uno, protegiendo tanto el LED como el puerto del microcontrolador contra sobrecorrientes.
+13. *¿Qué ocurre si el sensor $B1$ falla y se desconecta mientras el tanque se está llenando?*
+    * *Respuesta:* El sistema detecta que $B2$ está activo sin $B1$, activando automáticamente el Rung 5 y encendiendo el LED $H5$ de Alarma de Error.
+14. *¿Cuál fue la principal dificultad técnica encontrada durante el despliegue del proyecto y cómo se solucionó?*
+    * *Respuesta:* Mapear correctamente la tabla de memoria %QX para evitar conflictos con lecturas de entrada y verificar los niveles de conmutación de voltaje en el circuito físico.
+15. *¿Cómo se verificó que la respuesta del hardware fuera coherente con la tabla de verdad teórica?*
+    * *Respuesta:* Probando en orden las 6 combinaciones de entrada en la protoboard y verificando que en cada caso encendiera únicamente el LED correspondiente según la lógica calculada.
+
+## 6. Referencias
 
 [1] SICMA21. (2026). *HMI: qué es, cómo funciona y principales ventajas*. Recuperado de https://www.sicma21.com/que-es-un-hmi-y-como-funciona/
 
